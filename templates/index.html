@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CleanNet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">	
+</head>
+<body>
+
+<h2>CleanNet - Responsible Upload Advisor</h2>
+
+<form method="POST">
+    <input type="text" name="content" placeholder="Enter video title or description">
+    <button type="submit">Analyze</button>
+</form>
+
+{% if result %}
+<div class="result-box">
+    <h3>Analysis Result</h3>
+    <p>Similarity Score: {{ result.similarity }}%</p>
+    <p>Quality Score: {{ result.quality }}</p>
+    <p>Suggestion: {{ result.message }}</p>
+</div>
+{% endif %}
+
+</body>
+</html>
